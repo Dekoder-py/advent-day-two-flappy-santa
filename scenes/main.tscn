@@ -1,7 +1,44 @@
-[gd_scene format=3 uid="uid://dwdrxfxv23ex2"]
+[gd_scene format=4 uid="uid://dwdrxfxv23ex2"]
 
 [ext_resource type="PackedScene" uid="uid://dpqyd446gub8f" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://mqik5strmw04" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="Texture2D" uid="uid://dfjmf5e2eprdj" path="res://icon.svg" id="2_0wfyh"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0wfyh"]
+texture = ExtResource("2_0wfyh")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_o5qli"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_0wfyh")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyhfs"]
+size = Vector2(3000, 64)
 
 [node name="Main" type="Node" unique_id=637707720]
+script = ExtResource("1_sugp2")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=515209653]
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D" unique_id=390823033]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAAAAAAAAAARAAkAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAARAAAAAAAAAAAAAAADAAMAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAABAAEAAAAIAAMAAAABAAAAAAAJAAIAAAABAAAAAAAJAAMAAAABAAAAAAAIAAIAAAABAAAAAAAHAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAACAAQAAAAAAAEAAAADAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_o5qli")
 
 [node name="Player" parent="." unique_id=355437773 instance=ExtResource("1_o5qli")]
+position = Vector2(0, 320)
+
+[node name="Borders" type="StaticBody2D" parent="." unique_id=731480634]
+
+[node name="Ceiling" type="CollisionShape2D" parent="Borders" unique_id=1545436126]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_jyhfs")
+
+[node name="Floor" type="CollisionShape2D" parent="Borders" unique_id=479345670]
+position = Vector2(0, 608)
+shape = SubResource("RectangleShape2D_jyhfs")
