@@ -5,8 +5,8 @@ signal died
 
 # set up the constants for movement / physics
 const SPEED = 250.0
-const GRAVITY = 1500.0
-const FLAP_STR = -500.0
+const GRAVITY = -1500.0
+const FLAP_STR = 500.0
 
 var started = false
 var alive = true
@@ -28,7 +28,7 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	# apply speed and gravity
-	velocity.x = SPEED
+	velocity.x = -SPEED
 	velocity.y += GRAVITY * delta
 	
 	move_and_slide()
