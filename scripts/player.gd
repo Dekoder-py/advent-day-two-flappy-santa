@@ -34,7 +34,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	# tilt sprite
-	$Sprite.rotation = clampf(velocity.y / 1000.0, -0.5, 0.8)
+	$Sprite.rotation = clampf(velocity.y / 1000.0, -0.8, 0.5)
 	
 	# check if player died (big rip)
 	if get_slide_collision_count() > 0:
